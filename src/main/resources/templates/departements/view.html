@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détails du Département</title>
+    
+    <!-- FAVICON -->
+    <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3QgeD0nNCcgeT0nNCcgd2lkdGg9JzU2JyBoZWlnaHQ9JzU2JyByeD0nMTInIGZpbGw9JyMyMzYzNjZmMScvPjxjaXJjbGUgY3g9JzI0JyBjeT0nMjQnIHI9JzgnIGZpbGw9J3doaXRlJy8+PHBhdGggZD0iTTEyIDQ4IFEyIDM2IDI0IDM2IHEzNiAwIDM2IDQ4JyBzdHJva2U9J3doaXRlJyBzdHJva2Utd2lkdGg9JzQnIGZpbGw9J25vbmUnLz48cmVjdCB4PSc0MCcgeT0nMjAnIHdpZHRoPScxMicgaGVpZ2h0PSc0JyByeD0nMicgZmlsbD0nd2hpdGUnLz48cmVjdCB4PSc0MCcgeT0nMjgnIHdpZHRoPScxMicgaGVpZ2h0PSc0JyByeD0nMicgZmlsbD0nd2hpdGUnLz48cmVjdCB4PSc0MCcgeT0nMzYnIHdpZHRoPSc4JyBoZWlnaHQ9JzQnIHJ4PScyJyBmaWxsPSd3aGl0ZScvPjwvc3ZnPg==" type="image/svg+xml">
+
+    <!-- Styles & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --bg-body: #f3f4f6;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+            --white: #ffffff;
+            --success: #10b981;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            margin: 0;
+            padding-bottom: 40px;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .header-content {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 6px 16px;
+            border-radius: 50px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .user-name { font-weight: 600; font-size: 0.9rem; }
+        .role-badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            background: rgba(255,255,255,0.25);
+            padding: 2px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            transition: color 0.2s;
+        }
+        .back-link:hover { color: var(--primary); }
+
+        .profile-card {
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .card-header-bg {
+            height: 120px;
+            background: linear-gradient(to right, #e0e7ff, #f3e8ff);
+        }
+
+        .profile-content {
+            padding: 0 40px 40px 40px;
+            position: relative;
+        }
+
+        .avatar-container {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--primary), #8b5cf6);
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-top: -50px;
+            border: 4px solid var(--white);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .profile-title {
+            margin-top: 1rem;
+            margin-bottom: 0.25rem;
+            font-size: 1.75rem;
+            color: var(--text-main);
+        }
+
+        .profile-subtitle {
+            color: var(--text-muted);
+            font-family: monospace;
+            background: #f3f4f6;
+            padding: 4px 12px;
+            border-radius: 6px;
+            display: inline-block;
+            font-size: 0.9rem;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2.5rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .detail-item label {
+            display: block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .detail-item div {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .stat-card {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+        }
+
+        .actions-bar {
+            margin-top: 2.5rem;
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--text-main);
+            border: 1px solid var(--border);
+        }
+        .btn-primary:hover {
+            background: #f9fafb;
+            border-color: #d1d5db;
+        }
+
+        .btn-warning {
+            background: #f59e0b;
+            color: white;
+            border: none;
+            box-shadow: 0 4px 6px rgba(245, 158, 11, 0.2);
+        }
+        .btn-warning:hover {
+            background: #d97706;
+            transform: translateY(-1px);
+        }
+
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+            border: none;
+            box-shadow: 0 4px 6px rgba(239, 68, 68, 0.2);
+        }
+        .btn-danger:hover {
+            background: #dc2626;
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 600px) {
+            .header-content { flex-direction: column; align-items: flex-start; }
+            .profile-content { padding: 0 20px 30px 20px; }
+            .actions-bar { flex-direction: column-reverse; }
+            .btn { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="header-content">
+            <h1>
+                <i class="ph ph-briefcase"></i> 
+                Détails du Département
+            </h1>
+            
+            <div class="user-info">
+                <i class="ph ph-user-circle" style="font-size: 1.2rem;"></i>
+                <span class="user-name" th:text="${username}">Utilisateur</span>
+                <div style="width: 1px; height: 16px; background: rgba(255,255,255,0.3);"></div>
+                <span class="role-badge" 
+                      th:text="${isAdmin} ? 'ADMIN' : 'EMPLOYE'">ROLE</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+        <!-- Bouton Retour -->
+        <a th:href="@{/departements/list}" class="back-link">
+            <i class="ph ph-arrow-left"></i> Retour à la liste
+        </a>
+
+        <!-- CARTE PROFIL -->
+        <div class="profile-card">
+            <!-- Fond décoratif -->
+            <div class="card-header-bg"></div>
+            
+            <div class="profile-content">
+                <!-- Icône Département -->
+                <div class="avatar-container">
+                    <i class="ph ph-building"></i>
+                </div>
+
+                <!-- Nom du département -->
+                <h2 class="profile-title" th:text="${departement.nom}">Nom du Département</h2>
+                
+                <!-- ID -->
+                <div class="profile-subtitle" th:if="${departement.id != null}">
+                    DEPT-<span th:text="${departement.id}">001</span>
+                </div>
+
+                <!-- Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" th:text="${departement.employes != null ? #lists.size(departement.employes) : 0}">12</div>
+                        <div class="stat-label">Employés</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" th:text="${departement.id}">001</div>
+                        <div class="stat-label">ID</div>
+                    </div>
+                </div>
+
+                <!-- Grille Détails COMPLÈTE -->
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <label>ID</label>
+                        <div th:text="${departement.id}">---</div>
+                    </div>
+
+                    <div class="detail-item">
+                        <label>Nom complet</label>
+                        <div th:text="${departement.nom}">Non renseigné</div>
+                    </div>
+
+                    <div class="detail-item">
+                        <label>Entreprise</label>
+                        <div th:text="${departement.entreprise != null ? departement.entreprise.nomEntreprise : 'Non assignée'}">Aucune entreprise</div>
+                    </div>
+
+                    <div class="detail-item">
+                        <label>Nombre d'employés</label>
+                        <div th:text="${departement.employes != null ? #lists.size(departement.employes) : 0}">0</div>
+                    </div>
+
+                    
+                </div>
+
+                <!-- Boutons d'action ADMIN -->
+                <div class="actions-bar" th:if="${isAdmin}">
+                    <a th:href="@{/departements/edit/{id}(id=${departement.id})}" class="btn btn-warning">
+                        <i class="ph ph-pencil-simple"></i> Modifier
+                    </a>
+                    <a th:href="@{/departements/delete/{id}(id=${departement.id})}" 
+                       class="btn btn-danger"
+                       onclick="return confirm('Confirmer la suppression de ce département ?')">
+                        <i class="ph ph-trash"></i> Supprimer
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

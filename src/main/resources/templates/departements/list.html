@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liste des Départements</title>
+    
+    <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3QgeD0nNCcgeT0nNCcgd2lkdGg9JzU2JyBoZWlnaHQ9JzU2JyByeD0nMTInIGZpbGw9JyUyMzYzNjZmMScvPjwvc3ZnPg==" type="image/svg+xml">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --bg-body: #f3f4f6;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+            --danger: #ef4444;
+            --success: #10b981;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --radius-lg: 16px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+        body { background-color: var(--bg-body); color: var(--text-main); min-height: 100vh; }
+
+        .container { display: flex; min-height: 100vh; }
+
+        .sidebar {
+            width: 260px;
+            background: white;
+            border-right: 1px solid var(--border);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 3rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            color: var(--text-muted);
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 4px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        .nav-link:hover, .nav-link.active { background: #eff6ff; color: var(--primary); }
+
+        .user-profile {
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avatar {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .badge-admin { background: #e0e7ff; color: var(--primary); }
+
+        .main-content { flex: 1; padding: 2rem; overflow-y: auto; }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .title { font-size: 1.8rem; font-weight: 700; margin-bottom: 0.25rem; }
+        .subtitle { color: var(--text-muted); font-size: 0.95rem; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+        .btn-primary:hover { transform: translateY(-2px); }
+
+        .btn-secondary { background: white; color: var(--text-main); border: 1px solid var(--border); }
+        .btn-secondary:hover { background: #f9fafb; }
+
+        .btn-danger { background: #fee2e2; color: var(--danger); }
+        .btn-danger:hover { background: #fecaca; }
+
+        .btn-icon { padding: 8px; }
+
+        .card {
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        table { width: 100%; border-collapse: collapse; }
+        thead { background: #f9fafb; border-bottom: 1px solid var(--border); }
+        th {
+            text-align: left;
+            padding: 16px 24px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        td { padding: 16px 24px; border-bottom: 1px solid var(--border); }
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: #f8fafc; }
+
+        .dept-icon {
+            width: 40px; height: 40px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--primary), #8b5cf6);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .dept-cell { display: flex; align-items: center; gap: 12px; }
+
+        .actions { display: flex; gap: 8px; }
+
+        .empty-state {
+            padding: 60px;
+            text-align: center;
+            color: var(--text-muted);
+        }
+        .empty-icon { font-size: 4rem; opacity: 0.3; margin-bottom: 1rem; }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .modal-overlay.active { display: flex; }
+
+        .modal {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .modal-icon { font-size: 3rem; color: var(--danger); margin-bottom: 1rem; }
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Modal Confirmation -->
+    <div id="delete-modal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-icon"><i class="ph ph-warning-circle"></i></div>
+            <h3>Confirmer la suppression</h3>
+            <p style="margin-top: 0.5rem; color: var(--text-muted);">
+                Êtes-vous sûr de vouloir supprimer ce département ?
+            </p>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeModal()">Annuler</button>
+                <button class="btn btn-danger" id="confirm-delete-btn">Supprimer</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Sidebar -->
+        <!-- Sidebar (IDENTIQUE à celle des employés) -->
+<aside class="sidebar">
+    <div class="brand">
+        <i class="ph ph-hexagon-fill"></i>
+        RH Portal
+    </div>
+
+    <nav>
+        <!-- SECTION NAVIGATION -->
+        <div style="margin-bottom: 1.5rem;">
+            <a th:href="@{/entreprises/list}" class="nav-link">
+                <i class="ph ph-buildings"></i> Entreprises
+            </a>
+            <a th:href="@{/departements/list}" class="nav-link active">
+                <i class="ph ph-tree-structure"></i> Départements
+            </a>
+            <a th:href="@{/employes/list}" class="nav-link">
+                <i class="ph ph-users"></i> Employés
+            </a>
+        </div>
+
+        <!-- SECTION ACTIONS RAPIDES (Admin uniquement) -->
+        <div th:if="${isAdmin}" style="padding-top: 1rem; border-top: 1px solid var(--border); margin-bottom: 1rem;">
+            <div style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600; padding: 0 16px; margin-bottom: 8px; letter-spacing: 0.5px;">
+                Actions rapides
+            </div>
+            
+            <a th:href="@{/departements/new}" class="nav-link" style="background: #f0fdf4; color: #16a34a;">
+                <i class="ph ph-plus-circle"></i> Nouveau département
+            </a>
+            
+            <a th:href="@{/employes/new}" class="nav-link" style="background: #eff6ff; color: #2563eb;">
+                <i class="ph ph-user-plus"></i> Nouvel employé
+            </a>
+        </div>
+
+        <!-- SECTION DÉCONNEXION -->
+        <div style="padding-top: 1rem; border-top: 1px solid var(--border);">
+            <form th:action="@{/logout}" method="post" style="margin: 0;">
+                <button type="submit" class="nav-link" style="width: 100%; background: none; border: none; cursor: pointer; text-align: left;">
+                    <i class="ph ph-sign-out"></i> Déconnexion
+                </button>
+            </form>
+        </div>
+    </nav>
+
+    <div class="user-profile">
+        <div class="avatar" th:text="${username != null ? #strings.substring(username, 0, 2).toUpperCase() : 'U'}">U</div>
+        <div>
+            <div style="font-size: 0.9rem; font-weight: 600;" th:text="${username}">User</div>
+            <span class="badge" 
+                  th:classappend="${isAdmin != null and isAdmin} ? 'badge-admin' : 'badge-employe'"
+                  th:text="${isAdmin != null and isAdmin} ? 'Admin' : 'Employé'">Admin</span>
+        </div>
+    </div>
+</aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="header">
+                <div>
+                    <h1 class="title">Liste des Départements</h1>
+                    <p class="subtitle">Gérez les départements de votre entreprise</p>
+                </div>
+                <a th:if="${isAdmin}" th:href="@{/departements/new}" class="btn btn-primary">
+                    <i class="ph ph-plus"></i>
+                    Ajouter un département
+                </a>
+            </div>
+
+            <div class="card">
+                <table th:if="${departements != null and not #lists.isEmpty(departements)}">
+                    <thead>
+                        <tr>
+                            <th>Département</th>
+                            <th>Entreprise</th>
+                            <th>Nombre d'employés</th>
+                            <th style="text-align: right;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="dept : ${departements}">
+                            <td>
+                                <div class="dept-cell">
+                                    <div class="dept-icon">
+                                        <i class="ph ph-briefcase"></i>
+                                    </div>
+                                    <span style="font-weight: 500;" th:text="${dept.nom}">Développement</span>
+                                </div>
+                            </td>
+                            <td th:text="${dept.entreprise != null ? dept.entreprise.nomEntreprise : 'N/A'}">TechCorp</td>
+                            <td th:text="${dept.employes != null ? #lists.size(dept.employes) : 0}">5</td>
+                            <td>
+                                <div class="actions" style="justify-content: flex-end;">
+                                    <a th:href="@{/departements/view/{id}(id=${dept.id})}" 
+                                       class="btn btn-secondary btn-icon">
+                                        <i class="ph ph-eye"></i>
+                                    </a>
+                                    <a th:if="${isAdmin}" 
+                                       th:href="@{/departements/edit/{id}(id=${dept.id})}" 
+                                       class="btn btn-icon" 
+                                       style="background: #f59e0b; color: white;">
+                                        <i class="ph ph-pencil"></i>
+                                    </a>
+                                    <button th:if="${isAdmin}" 
+                                            class="btn btn-danger btn-icon"
+                                            th:onclick="'confirmDelete(' + ${dept.id} + ')'">
+                                        <i class="ph ph-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div th:if="${departements == null or #lists.isEmpty(departements)}" class="empty-state">
+                    <div class="empty-icon">
+                        <i class="ph ph-folder-open"></i>
+                    </div>
+                    <p>Aucun département enregistré</p>
+                    <p style="font-size: 0.9rem; margin-top: 0.5rem;">Commencez par créer des départements avant d'ajouter des employés.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script th:inline="javascript">
+        let deleteId = null;
+
+        function confirmDelete(id) {
+            deleteId = id;
+            document.getElementById('delete-modal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('delete-modal').classList.remove('active');
+            deleteId = null;
+        }
+
+        document.getElementById('confirm-delete-btn').addEventListener('click', function() {
+            if (deleteId) {
+                window.location.href = '/departements/delete/' + deleteId;
+            }
+        });
+
+        document.getElementById('delete-modal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+    </script>
+
+</body>
+</html>

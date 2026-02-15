@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modifier le Département</title>
+    
+    <!-- FAVICON -->
+    <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3QgeD0nNCcgeT0nNCcgd2lkdGg9JzU2JyBoZWlnaHQ9JzU2JyByeD0nMTInIGZpbGw9JyMyMzYzNjZmMScvPjxjaXJjbGUgY3g9JzI0JyBjeT0nMjQnIHI9JzgnIGZpbGw9J3doaXRlJy8+PHBhdGggZD0iTTEyIDQ4IFEyIDM2IDI0IDM2IHEzNiAwIDM2IDQ4JyBzdHJva2U9J3doaXRlJyBzdHJva2Utd2lkdGg9JzQnIGZpbGw9J25vbmUnLz48cmVjdCB4PSc0MCcgeT0nMjAnIHdpZHRoPScxMicgaGVpZ2h0PSc0JyByeD0nMicgZmlsbD0nd2hpdGUnLz48cmVjdCB4PSc0MCcgeT0nMjgnIHdpZHRoPScxMicgaGVpZ2h0PSc0JyByeD0nMicgZmlsbD0nd2hpdGUnLz48cmVjdCB4PSc0MCcgeT0nMzYnIHdpZHRoPSc4JyBoZWlnaHQ9JzQnIHJ4PScyJyBmaWxsPSd3aGl0ZScvPjwvc3ZnPg==" type="image/svg+xml">
+
+    <!-- Styles & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --bg-body: #f3f4f6;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+            color: white;
+            padding: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 { 
+            margin: 0; 
+            font-size: 1.5rem; 
+            font-weight: 700; 
+            display: flex; 
+            align-items: center; 
+            gap: 10px; 
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 6px 16px;
+            border-radius: 50px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 20px;
+        }
+
+        .form-card {
+            background: var(--white);
+            width: 100%;
+            max-width: 600px;
+            border-radius: 20px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+            padding: 2.5rem;
+        }
+
+        .card-header {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        .card-header h2 { 
+            color: var(--text-main); 
+            font-size: 1.5rem; 
+            margin-bottom: 0.5rem; 
+        }
+        .card-header p { 
+            color: var(--text-muted); 
+            font-size: 0.9rem; 
+        }
+
+        .form-group { margin-bottom: 1.5rem; }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 14px;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            pointer-events: none;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 14px 12px 44px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.2s;
+            background: #f9fafb;
+            color: var(--text-main);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        .form-input:disabled {
+            background-color: #f3f4f6;
+            color: #6b7280;
+            cursor: not-allowed;
+            border-color: transparent;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.1s, box-shadow 0.2s;
+            border: none;
+        }
+
+        .btn:active { transform: scale(0.98); }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 6px rgba(99, 102, 241, 0.25);
+        }
+        .btn-primary:hover { 
+            background: var(--primary-hover); 
+            box-shadow: 0 6px 8px rgba(99, 102, 241, 0.35); 
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--text-main);
+            border: 1px solid var(--border);
+        }
+        .btn-secondary:hover { 
+            background: #f9fafb; 
+            border-color: #d1d5db; 
+        }
+
+        @media (max-width: 600px) {
+            .header-content { flex-direction: column; align-items: flex-start; gap: 1rem; }
+            .form-card { padding: 1.5rem; }
+            .button-group { flex-direction: column-reverse; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="header-content">
+            <h1>
+                <i class="ph ph-pencil-simple-line"></i> 
+                Modifier le Département
+            </h1>
+            
+            <div class="user-info">
+                <i class="ph ph-user-circle" style="font-size: 1.2rem;"></i>
+                <span style="font-weight: 500;" th:text="${username}">User</span>
+                <div style="width: 1px; height: 16px; background: rgba(255,255,255,0.3);"></div>
+                <span style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Admin</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTAINER -->
+    <div class="container">
+        <div class="form-card">
+            <div class="card-header">
+                <h2>Mise à jour du département</h2>
+                <p>Modifiez les informations ci-dessous.</p>
+            </div>
+            
+            <!-- FORMULAIRE -->
+            <form th:action="@{/departements/update/{id}(id=${departement.id})}" 
+                  th:object="${departement}" method="post">
+                
+                <!-- Champ ID (Désactivé) -->
+                <div class="form-group">
+                    <label class="form-label" for="id">ID (Non modifiable)</label>
+                    <div class="input-wrapper">
+                        <i class="ph ph-hashtag"></i>
+                        <input type="number" id="id" th:field="*{id}" class="form-input" disabled>
+                    </div>
+                </div>
+                
+                <!-- Champ Nom -->
+                <div class="form-group">
+                    <label class="form-label" for="nom">Nom du département</label>
+                    <div class="input-wrapper">
+                        <i class="ph ph-briefcase"></i>
+                        <input type="text" id="nom" th:field="*{nom}" class="form-input" required 
+                               placeholder="ex: Ressources Humaines">
+                    </div>
+                </div>
+
+                <!-- Champ Entreprise (si applicable) -->
+                <div class="form-group" th:if="${entreprises != null}">
+                    <label class="form-label" for="entreprise">Entreprise</label>
+                    <div class="input-wrapper">
+                        <i class="ph ph-building-2"></i>
+                        <select id="entreprise" name="entrepriseId" class="form-input" required>
+                            <option value="">-- Sélectionner une entreprise --</option>
+                            <option th:each="ent : ${entreprises}" 
+                                    th:value="${ent.id}"
+                                    th:text="${ent.nomEntreprise}"
+                                    th:selected="${departement.entreprise != null and departement.entreprise.id == ent.id}">
+                            </option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Boutons -->
+                <div class="button-group">
+                    <a th:href="@{/departements/list}" class="btn btn-secondary">
+                        <i class="ph ph-x-circle"></i>
+                        Annuler
+                    </a>
+                    
+                    <button type="submit" class="btn btn-primary">
+                        <i class="ph ph-check-circle"></i> 
+                        Mettre à jour
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

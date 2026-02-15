@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - RH Portal</title>
+    
+    <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3QgeD0nNCcgeT0nNCcgd2lkdGg9JzU2JyBoZWlnaHQ9JzU2JyByeD0nMTInIGZpbGw9JyUyMzYzNjZmMScvPjxjaXJjbGUgY3g9JzI0JyBjeT0nMjQnIHI9JzgnIGZpbGw9J3doaXRlJy8+PHBhdGggZD0nTTEyIDQ4IFEyIDM2IDI0IDM2IHEzNiAwIDM2IDQ4JyBzdHJva2U9J3doaXRlJyBzdHJva2Utd2lkdGg9JzQnIGZpbGw9J25vbmUnLz48cmVjdCB4PSc0MCcgeT0nMjAnIHdpZHRoPScxMicgaGVpZ2h0PSc0JyByeD0nMicgZmlsbD0nd2hpdGUnLz48cmVjdCB4PSc0MCcgeT0nMjgnIHdpZHRoPScxMicgaGVpZ2h0PSc0JyByeD0nMicgZmlsbD0nd2hpdGUnLz48cmVjdCB4PSc0MCcgeT0nMzYnIHdpZHRoPSc4JyBoZWlnaHQ9JzQnIHJ4PScyJyBmaWxsPSd3aGl0ZScvPjwvc3ZnPg==" type="image/svg+xml">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <section id="login-view">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        
+        <div class="login-card">
+            <div class="login-header">
+                <div style="font-size: 3rem; color: var(--primary); margin-bottom: 10px;">
+                    <i class="ph ph-cube-transparent"></i>
+                </div>
+                <h2>Bienvenue</h2>
+                <p>Connectez-vous à votre espace RH</p>
+            </div>
+
+            <form th:action="@{/login}" method="post">
+                <div class="form-group">
+                    <label class="form-label">Nom d'utilisateur</label>
+                    <input type="text" name="username" class="form-input" placeholder="ex: admin" required autofocus>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Mot de passe</label>
+                    <input type="password" name="password" class="form-input" placeholder="••••••••" required>
+                </div>
+                
+                <div th:if="${param.error}" style="color: var(--danger); margin-bottom: 1rem; font-size: 0.9rem;">
+                    <i class="ph ph-warning-circle"></i> Identifiants invalides
+                </div>
+                
+                <button type="submit" class="btn btn-primary w-full">Se connecter</button>
+            </form>
+
+            <div class="credentials-box">
+                <h4>Comptes de test :</h4>
+                <p><strong>Admin :</strong> admin / admin123</p>
+                <p><strong>Employé :</strong> employe / employe123</p>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

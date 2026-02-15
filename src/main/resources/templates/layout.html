@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle} ?: 'RH Portal'">RH Portal</title>
+    
+    <!-- FAVICON -->
+    <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3QgeD0nNCcgeT0nNCcgd2lkdGg9JzU2JyBoZWlnaHQ9JzU2JyByeD0nMTInIGZpbGw9JyUyMzYzNjZmMScvPjxjaXJjbGUgY3g9JzI0JyBjeT0nMjQnIHI9JzgnIGZpbGw9J3doaXRlJy8+PHBhdGggZD0nTTEyIDQ4IFEyIDM2IDI0IDM2IHEzNiAwIDM2IDQ4JyBzdHJva2U9J3doaXRlJyBzdHJva2Utd2lkdGg9JzQnIGZpbGw9J25vbmUnLz48cmVjdCB4PSc0MCcgeT0nMjAnIHdpZHRoPScxMicgaGVpZ2h0PSc0JyByeD0nMicgZmlsbD0nd2hpdGUnLz48cmVjdCB4PSc0MCcgeT0nMjgnIHdpZHRoPScxMicgaGVpZ2h0PSc0JyByeD0nMicgZmlsbD0nd2hpdGUnLz48cmVjdCB4PSc0MCcgeT0nMzYnIHdpZHRoPSc4JyBoZWlnaHQ9JzQnIHJ4PScyJyBmaWxsPSd3aGl0ZScvPjwvc3ZnPg==" type="image/svg+xml">
+
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <!-- Modal Confirmation -->
+    <div id="delete-modal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-icon"><i class="ph ph-warning-circle"></i></div>
+            <h3>Confirmer la suppression</h3>
+            <p style="color: var(--text-muted); margin-top: 0.5rem;">Êtes-vous sûr de vouloir supprimer cet élément ? Cette action est irréversible.</p>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeModal()">Annuler</button>
+                <button class="btn btn-danger" id="confirm-delete-btn">Supprimer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Layout -->
+    <div id="dashboard-view">
+        <!-- Sidebar -->
+        <!-- Sidebar -->
+<aside class="sidebar">
+    <div class="brand">
+        <i class="ph ph-hexagon-fill"></i>
+        RH Portal
+    </div>
+
+    <nav>
+        <!-- SECTION NAVIGATION -->
+        <div style="margin-bottom: 1.5rem;">
+            <a th:href="@{/entreprises/list}" class="nav-link">
+                <i class="ph ph-buildings"></i> Entreprises
+            </a>
+            <a th:href="@{/departements/list}" class="nav-link">
+                <i class="ph ph-tree-structure"></i> Départements
+            </a>
+            <a th:href="@{/employes/list}" class="nav-link">
+                <i class="ph ph-users"></i> Employés
+            </a>
+        </div>
+
+        <!-- SECTION ACTIONS RAPIDES (Admin uniquement) -->
+        <div th:if="${isAdmin}" style="padding-top: 1rem; border-top: 1px solid var(--border); margin-bottom: 1rem;">
+            <div style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600; padding: 0 16px; margin-bottom: 8px; letter-spacing: 0.5px;">
+                Actions rapides
+            </div>
+            
+            <a th:href="@{/departements/new}" class="nav-link" style="background: #f0fdf4; color: #16a34a;">
+                <i class="ph ph-plus-circle"></i> Nouveau département
+            </a>
+            
+            <a th:href="@{/employes/new}" class="nav-link" style="background: #eff6ff; color: #2563eb;">
+                <i class="ph ph-user-plus"></i> Nouvel employé
+            </a>
+        </div>
+
+        <!-- SECTION DÉCONNEXION -->
+        <div style="padding-top: 1rem; border-top: 1px solid var(--border);">
+            <form th:action="@{/logout}" method="post" style="margin: 0;">
+                <button type="submit" class="nav-link" style="width: 100%; background: none; border: none; cursor: pointer; text-align: left;">
+                    <i class="ph ph-sign-out"></i> Déconnexion
+                </button>
+            </form>
+        </div>
+    </nav>
+
+    <div class="user-profile">
+        <div class="avatar" th:text="${username != null ? #strings.substring(username, 0, 2).toUpperCase() : 'U'}">U</div>
+        <div>
+            <div style="font-size: 0.9rem; font-weight: 600;" th:text="${username}">User</div>
+            <span class="badge" 
+                  th:classappend="${isAdmin != null and isAdmin} ? 'badge-admin' : 'badge-employe'"
+                  th:text="${isAdmin != null and isAdmin} ? 'Admin' : 'Employé'">Admin</span>
+        </div>
+    </div>
+</aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div layout:fragment="content">
+                <!-- Le contenu spécifique de chaque page sera inséré ici -->
+            </div>
+        </main>
+    </div>
+
+    <!-- JS -->
+    <script th:src="@{/js/main.js}"></script>
+</body>
+</html>
